@@ -1,0 +1,35 @@
+[project]
+name = "nemotron-diar-stack"
+version = "0.1.0"
+description = "Stack two copies of NVIDIA Nemotron 3 Diarization to follow up to 14 speakers in real time, without training."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    # NeMo at the commit the published numbers were run with (nemo 3.1.0)
+    "nemo-toolkit[asr] @ https://github.com/NVIDIA-NeMo/Speech/archive/5dbdde68d3897c03faeda1b0d9655cd90b1c5e08.tar.gz",
+    "torch>=2.4",
+    "numpy",
+    "soundfile",
+    "huggingface_hub",
+]
+
+[project.optional-dependencies]
+benchmark = ["pyannote.metrics>=3.2", "pyannote.core", "pandas", "scipy", "matplotlib"]
+
+[project.scripts]
+nemotron-diar-stack = "nemotron_diar_stack.cli:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.12"]
