@@ -18,7 +18,7 @@ DATA = Path("benchmark/data")
 HF_SETS = {"notsofar_joined": "BrunoHays/notsofar1-joined-9-10-speakers",
            "synth": "BrunoHays/librispeech-10-14-speakers-synthetic"}
 EARNINGS21_GIT = "https://github.com/revdotcom/speech-datasets.git"
-EARNINGS21_COMMIT = None  # set to the commit used once published
+EARNINGS21_COMMIT = "c05ab6fd8b4b627d123c922a22a39e993dd37635"  # revdotcom/speech-datasets, 2026-05-29
 
 
 def earnings21() -> None:
