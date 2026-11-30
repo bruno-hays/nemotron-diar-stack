@@ -55,7 +55,7 @@ def write_rttm(path: str | Path, uri: str, segs: list[Segment]) -> None:
 class StackedDiarizer:
     """Nemotron 3 Diarization, streamed, with a second copy for speakers 8 to 14.
 
-    >>> d = StackedDiarizer(latency="1.04s")
+    >>> d = StackedDiarizer(latency="4.64s")
     >>> d.diarize("meeting.wav")  # [(start, end, "spk0"), ...]
 
     `stack=False` gives the plain model (8 speakers at most), streamed the same way.
@@ -63,7 +63,7 @@ class StackedDiarizer:
     the right context: this is how NeMo itself simulates streaming.
     """
 
-    def __init__(self, latency: str = "1.04s", device: str | None = None, stack: bool = True, model=None):
+    def __init__(self, latency: str = "4.64s", device: str | None = None, stack: bool = True, model=None):
         if latency not in LATENCIES:
             raise ValueError(f"latency must be one of {sorted(LATENCIES)}")
         self.model = model if model is not None else load_model(device)

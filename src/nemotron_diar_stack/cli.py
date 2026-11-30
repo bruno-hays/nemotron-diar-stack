@@ -1,4 +1,4 @@
-"""nemotron-diar-stack audio.wav [...] --out-dir rttm/ [--latency 1.04s] [--single]"""
+"""nemotron-diar-stack audio.wav [...] --out-dir rttm/ [--latency 4.64s] [--single]"""
 
 import argparse
 import time
@@ -12,7 +12,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Speaker diarization with two stacked copies of Nemotron 3 Diarization")
     ap.add_argument("audio", nargs="+", help="16 kHz audio files")
     ap.add_argument("--out-dir", default=".", help="one <name>.rttm per input")
-    ap.add_argument("--latency", default="1.04s", choices=sorted(LATENCIES))
+    ap.add_argument("--latency", default="4.64s", choices=sorted(LATENCIES))
     ap.add_argument("--single", action="store_true", help="plain model, 8 speakers at most")
     ap.add_argument("--device", default=None)
     args = ap.parse_args()

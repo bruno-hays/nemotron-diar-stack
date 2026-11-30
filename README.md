@@ -14,19 +14,21 @@ Write-up: [You can stack Nemotron Diarization models to increase the number of s
 
 ## Results
 
-DER %, collar 0, overlapped speech scored, 1.04 s latency (offline systems for reference).
+DER %, collar 0, overlapped speech scored.
 
 | | Earnings-21, 9 to 20 speakers | Joined NOTSOFAR-1, 9 to 10 | Synthetic, 10 to 14 |
 |---|---|---|---|
-| Nemotron 3 Diarization alone | [E21_ONE_1S] | 27.4 | 40.5 |
-| eDIAR (authors' defaults) | 21.9 | 28.0 | 46.0 |
-| **Two copies (this repository)** | [E21_TWO_1S] | **24.2** | **37.0** |
-| pyannote community-1, offline | [E21_C1] | 28.7 | 42.2 |
-| DiariZen, offline | [E21_DZ] | 17.0 | 36.4 |
+| Nemotron 3 Diarization alone, 4.64 s | 21.4 | 26.5 | 40.3 |
+| **Two copies (this repository), 4.64 s** | **20.6** | **22.7** | **32.4** |
+| eDIAR (authors' defaults), labels final after about 11 s | 21.9 | 28.0 | 46.0 |
+| pyannote community-1, offline | 10.2 | 28.7 | 42.2 |
+| DiariZen, offline | 11.8 | 17.0 | 36.4 |
 
-The gain is large when the late speakers talk a lot and the audio is clean (synthetic clean: 32.4 -> 13.2), and
-small or negative in hard audio, where the base model already merges voices with 8 speakers. Per-file results
-are in [`benchmark/results`](benchmark/results); to reproduce them, see [`benchmark/README.md`](benchmark/README.md).
+The gain is large when the late speakers talk a lot and the audio is clean (synthetic clean: 31.5 -> 10.0), and
+small in hard audio, where the base model already merges voices with 8 speakers. At 1.04 s the two copies still
+win on the joined meetings (27.4 -> 24.2) and the synthetic set (40.5 -> 37.0) but lose on Earnings-21
+(21.5 -> 24.3); the write-up explains why. Per-file results are in [`benchmark/results`](benchmark/results); to
+reproduce them, see [`benchmark/README.md`](benchmark/README.md).
 
 ## Install
 
@@ -43,16 +45,16 @@ This pulls NeMo at the commit the results were produced with.
 ```python
 from nemotron_diar_stack import StackedDiarizer
 
-d = StackedDiarizer(latency="1.04s")          # downloads the model at a pinned revision
+d = StackedDiarizer(latency="4.64s")          # downloads the model at a pinned revision
 segments = d.diarize("meeting.wav")           # 16 kHz audio -> [(start_s, end_s, "spk0"), ...]
 probs = d.probabilities(audio_array)          # (10 ms frames, 14) speaker probabilities
 ```
 
 ```bash
-nemotron-diar-stack meeting.wav --out-dir rttm/ --latency 1.04s
+nemotron-diar-stack meeting.wav --out-dir rttm/ --latency 4.64s
 ```
 
-- `latency`: `0.32s`, `0.64s`, `1.04s` (the model card's settings), `4.64s`, `12.64s`, `30.4s`.
+- `latency`: `0.32s`, `0.64s`, `1.04s` (the model card's settings), `4.64s` (default), `12.64s`, `30.4s`.
 - `stack=False` (`--single`): the plain model, streamed the same way, 8 speakers at most.
 - Up to 14 speakers. Channels `spk0` to `spk6` come from the first copy, `spk7` to `spk13` from the second.
 - The whole file is passed at once, but each output frame only depends on the audio up to its chunk and the
